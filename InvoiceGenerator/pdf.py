@@ -234,9 +234,9 @@ class SimpleInvoice(BaseInvoice):
         self.pdf.drawText(text)
 
         if address.logo_filename:
-            im = Image.open(address.logo_filename)
-            height_img = 50.0
-            width_img = float(im.size[0]) / (float(im.size[1])/height_img)
+            with Image.open(address.logo_filename) as im:
+                height_img = 50.0
+                width_img = float(im.size[0]) / (float(im.size[1])/height_img)
             self.pdf.drawImage(address.logo_filename, (left + 84) * mm - width_img, (top - 16) * mm, width_img, height_img, mask="auto")
 
     def _drawClient(self, TOP, LEFT):
@@ -494,9 +494,9 @@ class SimpleInvoice(BaseInvoice):
     def _drawCreator(self, TOP, LEFT):
         height = 20*mm
         if self.invoice.creator.stamp_filename:
-            im = Image.open(self.invoice.creator.stamp_filename)
-            height = float(im.size[1]) / (float(im.size[0])/200.0)
-            self.pdf.drawImage(self.invoice.creator.stamp_filename, (LEFT) * mm, (TOP - 2) * mm - height, 200, height, mask="auto")
+            with Image.open(self.invoice.creator.stamp_filename) as im:
+                height = float(im.size[1]) / (float(im.size[0])/200.0)
+                self.pdf.drawImage(self.invoice.creator.stamp_filename, (LEFT) * mm, (TOP - 2) * mm - height, 200, height, mask="auto")
 
         path = self.pdf.beginPath()
         path.moveTo((LEFT + 8) * mm, (TOP) * mm - height)
