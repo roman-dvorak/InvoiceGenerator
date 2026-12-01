@@ -32,7 +32,7 @@ msgstr "DIČ: %s"
 #: api.py:50
 #, python-format
 msgid "IR: %s"
-msgstr "IČ: %s"
+msgstr "IČO: %s"
 
 #: pdf.py:51
 #, python-format
@@ -78,11 +78,11 @@ msgstr "Popis"
 
 #: pdf.py:227 pdf.py:240
 msgid "Units"
-msgstr "Jednotek"
+msgstr "Počet"
 
 #: pdf.py:229 pdf.py:242
 msgid "Price per one"
-msgstr "Cena za jednotku"
+msgstr "Jedn. cena"
 
 #: pdf.py:231 pdf.py:244
 msgid "Total price"
@@ -168,3 +168,68 @@ msgstr "Datum vystavení"
 
 msgid "Document num.: %s"
 msgstr "Doklad č.: %s"
+
+msgid "Discount"
+msgstr "Sleva"
+
+#: pdf.py
+msgid "DELIVERY NOTE"
+msgstr "DODACÍ LIST"
+
+#: pdf.py
+msgid "Delivery note"
+msgstr "Dodací list"
+
+#: pdf.py
+#, python-format
+msgid "Delivery note num.: %s"
+msgstr "Číslo: %s"
+
+#: pdf.py
+msgid "Date of delivery"
+msgstr "Datum dodání"
+
+#: pdf.py
+msgid "For invoice"
+msgstr "K faktuře"
+
+#: pdf.py
+msgid "Place of delivery"
+msgstr "Místo předání"
+
+#: pdf.py
+msgid "Shipping method"
+msgstr "Způsob dopravy"
+
+#: pdf.py
+msgid "No."
+msgstr "Č."
+
+#: pdf.py
+msgid "Quantity"
+msgstr "Množství"
+
+#: pdf.py
+msgid "Serial no."
+msgstr "Výr. č."
+
+#: pdf.py
+msgid "Notes"
+msgstr "Poznámky"
+
+#: pdf.py
+#, python-format
+msgid "Goods for invoice %s."
+msgstr "Zboží k faktuře %s."
+
+#: pdf.py
+msgid "Handed over by"
+msgstr "Předal"
+
+#: pdf.py
+msgid "Date"
+msgstr "Datum"
+
+#: pdf.py
+msgid "Received by (name, signature)"
+msgstr "Převzal (jméno, podpis)"

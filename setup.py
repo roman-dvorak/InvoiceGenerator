@@ -56,6 +56,7 @@ setup(
         "pillow",
         "qrplatba>=0.3.3",
         "babel",
+        "markdown",
     ],
     tests_require=[
         "PyPDF2",

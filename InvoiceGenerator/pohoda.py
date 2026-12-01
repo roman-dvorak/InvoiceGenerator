@@ -3,6 +3,7 @@ import datetime
 import logging
 import xml.etree.cElementTree as ET
 from builtins import str
+from decimal import Decimal
 
 from .pdf import BaseInvoice
 
@@ -51,6 +52,10 @@ class SimpleInvoice(BaseInvoice):
             ET.SubElement(invoice_item, '{%s}rateVAT' % self._inv_ns).text = self.inv_tax_rates[item.tax]
         else:
             logger.warning("Tax rate %s is not among the tax rates accepted by Pohoda system" % item.tax)
+        if item.discount_amount:
+            # Pohoda knows only percentage discount, a fixed one is converted
+            discount = '{:f}'.format(item.discount_percentage.quantize(Decimal('0.0001')).normalize())
+            ET.SubElement(invoice_item, '{%s}discountPercentage' % self._inv_ns).text = str(discount)
 
         return invoice_item
 

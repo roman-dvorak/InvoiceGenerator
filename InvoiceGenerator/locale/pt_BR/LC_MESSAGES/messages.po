@@ -168,3 +168,6 @@ msgstr "Data de exposição"
 
 msgid "Document num.: %s"
 msgstr "Documento num.: %s"
+
+msgid "Discount"
+msgstr "Desconto"
